@@ -1,0 +1,82 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "relational-transformer"
+version = "1.11.0"
+description = "Relational Transformer (RT): a foundation model for relational data, bundling a native Rust data-processing engine (rt.rustler)."
+readme = "README.md"
+license = { file = "LICENSE" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "einops",
+    "huggingface-hub<2",
+    "ml_dtypes",
+    "numpy",
+    "orjson",
+    "pandas",
+    "polars",
+    "pyarrow",
+    "pyyaml",
+    "relbench>=3",
+    "safetensors",
+    "scikit-learn",
+    "sentence-transformers>=5",
+    "torch>=2.6",
+    "transformers>=4.56",
+    "wandb",
+]
+
+[project.urls]
+Homepage = "https://star-project.stanford.edu/rt-j"
+Repository = "https://github.com/stanford-star/relational-transformer"
+Issues = "https://github.com/stanford-star/relational-transformer/issues"
+
+[tool.maturin]
+python-source = "src"
+manifest-path = "rustler/Cargo.toml"
+module-name = "rt.rustler"
+features = ["pyo3/extension-module"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.activation]
+scripts = ["activate.sh"]
+
+[tool.pixi.activation.env]
+CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = "x86_64-conda-linux-gnu-cc"
+
+[tool.pixi.dependencies]
+python = "*"
+rust = "*"
+maturin = "*"
+uv = "*"
+pre-commit = "*"
+ruff = "*"
+
+[tool.pixi.pypi-dependencies]
+relational-transformer = { path = ".", editable = true }
+roach = { git = "https://github.com/rishabh-ranjan/roach", branch = "main" }
+
+[tool.ruff]
+extend-exclude = ["expts", "local", "rustler/target"]
+force-exclude = true
+
+[tool.ruff.format]
+exclude = ["*.md", "*.ipynb"]

@@ -1,0 +1,52 @@
+__pycache__
+.ipynb_checkpoints
+.pixi
+*.egg-info
+/wandb
+.vscode
+ckpts
+logs
+figures
+wandb
+trace
+/target/
+pixi.lock
+rdblearn
+
+scripts/synthetic/*
+.claude/
+
+# internal-only files, not part of the public release
+internal/
+scripts/eval_scaling.py
+scripts/eval_scaling_sharded.py
+scripts/scaling_reduce.py
+scripts/scaling_shard_merge.py
+scripts/enscurve_plot.py
+scripts/release_checkpoints.py
+
+*.npz
+tea_debug.log
+scratch_logs/
+
+# byod notebook: the dummy-DB generator is a local-only helper; the committed
+# mini-shop.duckdb it produces is what the notebook uses.
+notebooks/make_duckdb.py
+
+# byod notebook: what it writes when run from a clone (exported dataset,
+# preprocessed tensors, predictions)
+notebooks/mini-shop/
+notebooks/pre/
+notebooks/preds/
+
+# local-only build/publish helpers + staged dist artifacts (not committed)
+local/
+
+# maturin develop builds the extension in-place into the source tree
+src/rt/rustler*.so
+dist/
+rustler/.build.lock
+%h/
+
+# downloaded data and generated db-task lists
+/data/
